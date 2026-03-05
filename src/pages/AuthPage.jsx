@@ -3,6 +3,7 @@ function AuthPage({
   loginForm,
   registerForm,
   registerStatus,
+  isRegistering,
   onBackHome,
   onSwitchLogin,
   onSwitchRegister,
@@ -107,7 +108,9 @@ function AuthPage({
               required
             />
 
-            <button type="submit">Create Account</button>
+            <button type="submit" disabled={isRegistering}>
+              {isRegistering ? 'Creating Account...' : 'Create Account'}
+            </button>
             {registerStatus.message ? (
               <p className={`form-message ${registerStatus.type}`}>{registerStatus.message}</p>
             ) : null}

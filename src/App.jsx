@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import { registerUser } from './api/userApi'
 import AppointmentPage from './pages/AppointmentPage'
 import AuthPage from './pages/AuthPage'
 import HomePage from './pages/HomePage'
@@ -31,6 +32,7 @@ function App() {
   const [registerForm, setRegisterForm] = useState(registerInitialState)
   const [appointmentForm, setAppointmentForm] = useState(appointmentInitialState)
   const [registerStatus, setRegisterStatus] = useState({ type: '', message: '' })
+  const [isRegistering, setIsRegistering] = useState(false)
   const [appointmentStatus, setAppointmentStatus] = useState('')
 
   const handleLoginChange = (event) => {
@@ -59,7 +61,7 @@ function App() {
     setView('pet')
   }
 
-  const handleRegisterSubmit = (event) => {
+  const handleRegisterSubmit = async (event) => {
     event.preventDefault()
 
     if (registerForm.password !== registerForm.confirmPassword) {
@@ -67,12 +69,28 @@ function App() {
       return
     }
 
-    setRegisterStatus({
-      type: 'success',
-      message: 'Registered in frontend only. Please log in.',
-    })
-    setRegisterForm(registerInitialState)
-    setView('login')
+    setIsRegistering(true)
+    try {
+      await registerUser({
+        fullName: registerForm.fullName.trim(),
+        email: registerForm.email.trim(),
+        password: registerForm.password,
+      })
+
+      setRegisterStatus({
+        type: 'success',
+        message: 'Registration successful. Please log in.',
+      })
+      setRegisterForm(registerInitialState)
+      setView('login')
+    } catch (error) {
+      setRegisterStatus({
+        type: 'error',
+        message: error.message || 'Registration failed. Please try again.',
+      })
+    } finally {
+      setIsRegistering(false)
+    }
   }
 
   const handleAppointmentSubmit = (event) => {
@@ -117,6 +135,7 @@ function App() {
       loginForm={loginForm}
       registerForm={registerForm}
       registerStatus={registerStatus}
+      isRegistering={isRegistering}
       onBackHome={() => setView('home')}
       onSwitchLogin={() => setView('login')}
       onSwitchRegister={() => setView('register')}

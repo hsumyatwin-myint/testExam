@@ -1,16 +1,44 @@
-# React + Vite
+# Exam App (Frontend + Backend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project now includes:
 
-Currently, two official plugins are available:
+- React frontend (Vite)
+- Node/Express backend with MongoDB connection
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 1) Environment setup
 
-## React Compiler
+Create `.env` in project root (or copy from `.env.example`):
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```env
+VITE_API_URL=http://localhost:5050
+PORT=5050
+MONGODB_URI=mongodb://127.0.0.1:27017
+MONGODB_DB_NAME=test
+```
 
-## Expanding the ESLint configuration
+## 2) Install dependencies
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+```
+
+## 3) Run backend
+
+```bash
+npm run server
+```
+
+Backend API:
+
+- `POST /api/userdata/add` (writes to MongoDB collection `userdata`)
+- `POST /api/appointments/add`
+- `GET /api/appointments`
+- `GET /api/health`
+
+## 4) Run frontend
+
+In another terminal:
+
+```bash
+npm run dev
+```
